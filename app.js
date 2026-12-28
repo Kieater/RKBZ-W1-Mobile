@@ -4,7 +4,7 @@
   const state = { logs: [], history: [], notifications: false, lastOnline: navigator.onLine };
   const time = () => new Date().toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit", second:"2-digit"});
   const safeLoad = () => { try { const data = JSON.parse(localStorage.getItem(STORE) || "{}"); state.logs = Array.isArray(data.logs) ? data.logs.slice(0,100) : []; state.history = Array.isArray(data.history) ? data.history.slice(-60) : []; state.notifications = !!data.notifications; } catch (_) {} };
-  const persist = () => { try { localStorage.setItem(STORE, JSON.stringify({logs:state.logs.slice(0,100),history:state.history.slice(-60),notifications:state.notifications})); } catch (_) { log("Хранилище: не удалось сохранить данные"); } };
+  const persist = () => { try { localStorage.setItem(STORE, JSON.stringify({logs:state.logs.slice(0,100),history:state.history.slice(-60),notifications:state.notifications})); } catch (_) { /* Private browsing or storage limits: continue without persistence. */ } };
   function log(message) { state.logs.unshift({time:time(), message}); state.logs = state.logs.slice(0,100); renderLogs(); persist(); }
   function renderLogs() {
     const target = $("logList"); target.innerHTML = "";
