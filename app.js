@@ -13,7 +13,8 @@
       const data = JSON.parse(localStorage.getItem(STORE) || "{}");
       state.logs = Array.isArray(data.logs) ? data.logs.slice(0,100) : [];
       state.history = Array.isArray(data.history) ? data.history.slice(-60) : [];
-      state.notifications = !!data.notifications;\n      state.ssid = typeof data.ssid === "string" ? data.ssid.slice(0,64) : "";
+      state.notifications = !!data.notifications;
+      state.ssid = typeof data.ssid === "string" ? data.ssid.slice(0,64) : "";
     } catch (_) {}
   }
   function log(message) {
@@ -169,8 +170,6 @@
     setTimeout(()=>URL.revokeObjectURL(url),1500);
     log("LOGGER: экспорт журнала подготовлен");
   }
-  $("ssidInput").value = state.ssid;
-  $("ssidValue").textContent = state.ssid || "Не указана";
   $("saveSsid").addEventListener("click",()=>{
     state.ssid = $("ssidInput").value.trim().slice(0,64);
     $("ssidInput").value = state.ssid;
@@ -214,6 +213,8 @@
     if (document.visibilityState==="visible") { updateConnection(); renderHistory(); }
   });
   safeLoad();
+  $("ssidInput").value = state.ssid;
+  $("ssidValue").textContent = state.ssid || "Не указана";
   renderLogs();
   renderHistory();
   updateConnection();
