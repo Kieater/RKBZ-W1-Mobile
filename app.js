@@ -1,11 +1,11 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const STORE = "rkbz-w1-v3";
-  const state = { logs: [], history: [], notifications: false, lastOnline: navigator.onLine, checking: false };
+  const STORE = "rkbz-w1-v4";
+  const state = { logs: [], history: [], notifications: false, ssid: "", lastOnline: navigator.onLine, checking: false };
   const time = () => new Date().toLocaleTimeString("ru-RU", { hour:"2-digit", minute:"2-digit", second:"2-digit" });
   const persist = () => {
-    try { localStorage.setItem(STORE, JSON.stringify({ logs:state.logs.slice(0,100), history:state.history.slice(-60), notifications:state.notifications })); }
+    try { localStorage.setItem(STORE, JSON.stringify({ logs:state.logs.slice(0,100), history:state.history.slice(-60), notifications:state.notifications, ssid:state.ssid })); }
     catch (_) { /* Storage may be unavailable in private mode. */ }
   };
   function safeLoad() {
@@ -13,7 +13,7 @@
       const data = JSON.parse(localStorage.getItem(STORE) || "{}");
       state.logs = Array.isArray(data.logs) ? data.logs.slice(0,100) : [];
       state.history = Array.isArray(data.history) ? data.history.slice(-60) : [];
-      state.notifications = !!data.notifications;
+      state.notifications = !!data.notifications;\n      state.ssid = typeof data.ssid === "string" ? data.ssid.slice(0,64) : "";
     } catch (_) {}
   }
   function log(message) {
@@ -169,6 +169,22 @@
     setTimeout(()=>URL.revokeObjectURL(url),1500);
     log("LOGGER: экспорт журнала подготовлен");
   }
+  $("ssidInput").value = state.ssid;
+  $("ssidValue").textContent = state.ssid || "Не указана";
+  $("saveSsid").addEventListener("click",()=>{
+    state.ssid = $("ssidInput").value.trim().slice(0,64);
+    $("ssidInput").value = state.ssid;
+    $("ssidValue").textContent = state.ssid || "Не указана";
+    persist();
+    log(state.ssid ? "WIFI: название сети сохранено вручную" : "WIFI: название сети очищено");
+  });
+  $("clearSsid").addEventListener("click",()=>{
+    state.ssid = "";
+    $("ssidInput").value = "";
+    $("ssidValue").textContent = "Не указана";
+    persist();
+    log("WIFI: название сети удалено");
+  });
   $("checkBtn").addEventListener("click",diagnose);
   $("traceBtn").addEventListener("click",()=>trace());
   $("clearLog").addEventListener("click",()=>{ state.logs=[]; renderLogs(); persist(); });
