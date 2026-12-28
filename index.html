@@ -52,10 +52,28 @@
         <button class="secondary-btn" id="traceBtn">Повторить проверку</button>
       </section>
       <section class="panel module">
-        <div class="section-head"><div><div class="eyebrow">LOGGER / 04</div><h3>Журнал событий</h3></div><button class="text-btn" id="clearLog">Очистить</button></div>
+        <div class="section-head"><div><div class="eyebrow">HISTORY / 04</div><h3>История отклика</h3></div><span class="module-tag">LOCAL</span></div>
+        <p class="module-description">Последние 60 измерений ответа этого сайта. Данные сохраняются на устройстве.</p>
+        <div class="chart-wrap"><canvas id="latencyChart" role="img" aria-label="График времени ответа сайта"></canvas></div>
+        <div class="history-stats">
+          <div><span>СРЕДНЕЕ</span><b id="avgLatency">—</b></div>
+          <div><span>МИНИМУМ</span><b id="minLatency">—</b></div>
+          <div><span>МАКСИМУМ</span><b id="maxLatency">—</b></div>
+        </div>
+        <button class="secondary-btn" id="clearHistory">Очистить историю</button>
+      </section>
+      <section class="panel module">
+        <div class="section-head"><div><div class="eyebrow">ALERTS / 05</div><h3>Оповещения</h3></div><span class="module-tag muted" id="alertState">IN-APP</span></div>
+        <p class="module-description">Показывает предупреждение при потере или восстановлении соединения, пока приложение открыто. Фоновые уведомления зависят от поддержки iOS и разрешений.</p>
+        <div class="alert-banner" id="alertBanner" role="status" aria-live="polite">Оповещения о состоянии соединения включены.</div>
+        <button class="secondary-btn" id="alertToggle">Включить системные уведомления</button>
+      </section>
+      <section class="panel module">
+        <div class="section-head"><div><div class="eyebrow">LOGGER / 06</div><h3>Журнал событий</h3></div><button class="text-btn" id="clearLog">Очистить</button></div>
+        <div class="log-actions"><button class="text-btn" id="exportLog">Экспорт журнала</button><span id="logCount">0 событий</span></div>
         <div id="logList" class="log-list"><div class="empty">События появятся после диагностики.</div></div>
       </section>
-      <div class="footnote">РКБЗ-W1 • BUILD 0.1.0 • PWA PREVIEW</div>
+      <div class="footnote">РКБЗ-W1 • BUILD 0.2.0 • PWA</div>
     </main>
   </div>
   <script src="./app.js"></script>
