@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="РКБЗ-W1 Mobile — локальная диагностика подключения и журнал событий.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>РКБЗ-W1 Mobile</title>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">W1</div>
+        <div><div class="eyebrow">NETWORK DIAGNOSTICS</div><h1>РКБЗ-W1 <span>Mobile</span></h1></div>
+      </div>
+      <div class="status-pill" id="statusPill"><i id="statusDot"></i><span id="statusText">ПРОВЕРКА</span></div>
+    </header>
+    <main>
+      <section class="hero panel">
+        <div class="hero-copy">
+          <div class="eyebrow">СИСТЕМА МОНИТОРИНГА</div>
+          <h2>Контроль соединения.<br><em>Без лишнего шума.</em></h2>
+          <p>Локальная диагностика браузера и доступности текущего подключения.</p>
+        </div>
+        <div class="pulse-ring"><div class="pulse-core">W1</div></div>
+      </section>
+      <section class="metrics">
+        <article class="metric panel"><div class="metric-label">ПОДКЛЮЧЕНИЕ</div><div class="metric-value" id="connectionValue">—</div><div class="metric-foot" id="connectionFoot">Ожидание данных</div></article>
+        <article class="metric panel"><div class="metric-label">ЗАДЕРЖКА</div><div class="metric-value"><span id="latencyValue">—</span><small>мс</small></div><div class="metric-foot" id="latencyFoot">Проверка сервера</div></article>
+        <article class="metric panel"><div class="metric-label">РЕЖИМ</div><div class="metric-value compact" id="modeValue">WEB</div><div class="metric-foot">Ограничения iOS</div></article>
+      </section>
+      <section class="panel module">
+        <div class="section-head"><div><div class="eyebrow">PULSE / 01</div><h3>Состояние канала</h3></div><span class="module-tag">ACTIVE</span></div>
+        <div class="data-row"><span>Состояние браузера</span><b id="onlineState">—</b></div>
+        <div class="data-row"><span>Тип соединения</span><b id="connectionType">Недоступно в Safari</b></div>
+        <div class="data-row"><span>Последняя проверка</span><b id="lastCheck">—</b></div>
+        <button class="primary-btn" id="checkBtn">Запустить диагностику <span>↗</span></button>
+      </section>
+      <section class="panel module">
+        <div class="section-head"><div><div class="eyebrow">RADAR / 02</div><h3>Сетевой обзор</h3></div><span class="module-tag muted">LIMITED</span></div>
+        <p class="module-description">Браузер не предоставляет iPhone доступ к сканированию радиоэфира, списку соседних Wi-Fi сетей или всем устройствам локальной сети.</p>
+        <div class="notice"><span>i</span><div><b>Доступный режим</b><br>Проверка доступности этой веб-страницы и состояния интернет-подключения.</div></div>
+      </section>
+      <section class="panel module">
+        <div class="section-head"><div><div class="eyebrow">TRACE / 03</div><h3>Проверка отклика</h3></div><span class="module-tag">HTTP</span></div>
+        <p class="module-description">Измеряет время ответа текущего сайта. Это не измерение задержки до роутера или произвольного узла.</p>
+        <div class="trace-result"><span>Ответ сайта</span><strong id="traceValue">Ожидание</strong></div>
+        <button class="secondary-btn" id="traceBtn">Повторить проверку</button>
+      </section>
+      <section class="panel module">
+        <div class="section-head"><div><div class="eyebrow">LOGGER / 04</div><h3>Журнал событий</h3></div><button class="text-btn" id="clearLog">Очистить</button></div>
+        <div id="logList" class="log-list"><div class="empty">События появятся после диагностики.</div></div>
+      </section>
+      <div class="footnote">РКБЗ-W1 • BUILD 0.1.0 • PWA PREVIEW</div>
+    </main>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
