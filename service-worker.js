@@ -1,5 +1,5 @@
-const CACHE_NAME = "rkbz-w1-v4";
-const ASSETS = ["./", "./index.html", "./styles.css?v=20261228-2", "./app.js?v=20261228-2", "./manifest.json", "./assets/icon-192.png", "./assets/icon-512.png"];
+const CACHE_NAME = "rkbz-w1-v5";
+const ASSETS = ["./", "./index.html", "./styles.css?v=20261228-3", "./app.js?v=20261228-3", "./manifest.json", "./assets/icon-192.png", "./assets/icon-512.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
