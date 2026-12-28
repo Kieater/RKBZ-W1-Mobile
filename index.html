@@ -7,7 +7,7 @@
   <meta name="description" content="РКБЗ-W1 Mobile — локальная диагностика подключения и журнал событий.">
   <link rel="manifest" href="./manifest.json">
   <link rel="apple-touch-icon" href="./assets/icon-192.png">
-  <link rel="stylesheet" href="./styles.css?v=20261228-3">
+  <link rel="stylesheet" href="./styles.css?v=20261228-4">
   <title>РКБЗ-W1 Mobile</title>
 </head>
 <body>
@@ -41,18 +41,27 @@
         <button class="primary-btn" id="checkBtn">Запустить диагностику <span>↗</span></button>
       </section>
       <section class="panel module">
-        <div class="section-head"><div><div class="eyebrow">RADAR / 02</div><h3>Сетевой обзор</h3></div><span class="module-tag muted">LIMITED</span></div>
+        <div class="section-head"><div><div class="eyebrow">WIFI / 02</div><h3>Текущая Wi-Fi сеть</h3></div><span class="module-tag muted">MANUAL</span></div>
+        <p class="module-description">iOS не разрешает Safari автоматически читать SSID. Введи название сети вручную — оно сохранится только на этом устройстве.</p>
+        <label class="ssid-label" for="ssidInput">НАЗВАНИЕ СЕТИ (SSID)</label>
+        <input class="ssid-input" id="ssidInput" type="text" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Например, Home-WiFi">
+        <div class="ssid-actions"><button class="secondary-btn" id="saveSsid">Сохранить название</button><button class="text-btn" id="clearSsid">Очистить</button></div>
+        <div class="data-row"><span>Сохранённая сеть</span><b id="ssidValue">Не указана</b></div>
+        <div class="notice"><span>i</span><div>Это пользовательская подпись, а не автоматическое считывание SSID. Пароль не требуется.</div></div>
+      </section>
+      <section class="panel module">
+        <div class="section-head"><div><div class="eyebrow">RADAR / 03</div><h3>Сетевой обзор</h3></div><span class="module-tag muted">LIMITED</span></div>
         <p class="module-description">Браузер не предоставляет iPhone доступ к сканированию радиоэфира, списку соседних Wi-Fi сетей или всем устройствам локальной сети.</p>
         <div class="notice"><span>i</span><div><b>Доступный режим</b><br>Проверка доступности этой веб-страницы и состояния интернет-подключения.</div></div>
       </section>
       <section class="panel module">
-        <div class="section-head"><div><div class="eyebrow">TRACE / 03</div><h3>Проверка отклика</h3></div><span class="module-tag">HTTP</span></div>
+        <div class="section-head"><div><div class="eyebrow">TRACE / 04</div><h3>Проверка отклика</h3></div><span class="module-tag">HTTP</span></div>
         <p class="module-description">Измеряет время ответа текущего сайта. Это не измерение задержки до роутера или произвольного узла.</p>
         <div class="trace-result"><span>Ответ сайта</span><strong id="traceValue">Ожидание</strong></div>
         <button class="secondary-btn" id="traceBtn">Повторить проверку</button>
       </section>
       <section class="panel module">
-        <div class="section-head"><div><div class="eyebrow">HISTORY / 04</div><h3>История отклика</h3></div><span class="module-tag">LOCAL</span></div>
+        <div class="section-head"><div><div class="eyebrow">HISTORY / 05</div><h3>История отклика</h3></div><span class="module-tag">LOCAL</span></div>
         <p class="module-description">Последние 60 измерений ответа этого сайта. Данные сохраняются на устройстве.</p>
         <div class="chart-wrap"><canvas id="latencyChart" role="img" aria-label="График времени ответа сайта"></canvas></div>
         <div class="history-stats">
@@ -63,19 +72,19 @@
         <button class="secondary-btn" id="clearHistory">Очистить историю</button>
       </section>
       <section class="panel module">
-        <div class="section-head"><div><div class="eyebrow">ALERTS / 05</div><h3>Оповещения</h3></div><span class="module-tag muted" id="alertState">IN-APP</span></div>
+        <div class="section-head"><div><div class="eyebrow">ALERTS / 06</div><h3>Оповещения</h3></div><span class="module-tag muted" id="alertState">IN-APP</span></div>
         <p class="module-description">Показывает предупреждение при потере или восстановлении соединения, пока приложение открыто. Фоновые уведомления зависят от поддержки iOS и разрешений.</p>
         <div class="alert-banner" id="alertBanner" role="status" aria-live="polite">Оповещения о состоянии соединения включены.</div>
         <button class="secondary-btn" id="alertToggle">Включить системные уведомления</button>
       </section>
       <section class="panel module">
-        <div class="section-head"><div><div class="eyebrow">LOGGER / 06</div><h3>Журнал событий</h3></div><button class="text-btn" id="clearLog">Очистить</button></div>
+        <div class="section-head"><div><div class="eyebrow">LOGGER / 07</div><h3>Журнал событий</h3></div><button class="text-btn" id="clearLog">Очистить</button></div>
         <div class="log-actions"><button class="text-btn" id="exportLog">Экспорт журнала</button><span id="logCount">0 событий</span></div>
         <div id="logList" class="log-list"><div class="empty">События появятся после диагностики.</div></div>
       </section>
-      <div class="footnote">РКБЗ-W1 • BUILD 0.3.0 • PWA</div>
+      <div class="footnote">РКБЗ-W1 • BUILD 0.3.1 • PWA</div>
     </main>
   </div>
-  <script src="./app.js?v=20261228-3"></script>
+  <script src="./app.js?v=20261228-4"></script>
 </body>
 </html>
