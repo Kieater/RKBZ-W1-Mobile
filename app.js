@@ -1,6 +1,6 @@
 (() => {
   const $ = (id) => document.getElementById(id);
-  const STORE = "rkbz-w1-v2";
+  const STORE = "rkbz-w1-v3";
   const state = { logs: [], history: [], notifications: false, lastOnline: navigator.onLine };
   const time = () => new Date().toLocaleTimeString("ru-RU", {hour:"2-digit", minute:"2-digit", second:"2-digit"});
   const safeLoad = () => { try { const data = JSON.parse(localStorage.getItem(STORE) || "{}"); state.logs = Array.isArray(data.logs) ? data.logs.slice(0,100) : []; state.history = Array.isArray(data.history) ? data.history.slice(-60) : []; state.notifications = !!data.notifications; } catch (_) {} };
@@ -66,5 +66,5 @@
   safeLoad();renderLogs();renderHistory();updateConnection();
   $("alertState").textContent=state.notifications?"ENABLED":"IN-APP";$("alertToggle").textContent=state.notifications?"Системные уведомления включены":"Включить системные уведомления";
   log("Система запущена. Режим PWA / ограниченный доступ iOS.");diagnose();
-  if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").then(()=>log("OFFLINE: сервисный worker зарегистрирован")).catch(()=>log("OFFLINE: регистрация worker не удалась")));
+  if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js",{updateViaCache:"none"}).then(reg=>{reg.update().catch(()=>{});log("OFFLINE: сервисный worker зарегистрирован");}).catch(()=>log("OFFLINE: регистрация worker не удалась")) );
 })();
